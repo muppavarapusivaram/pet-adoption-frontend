@@ -1,13 +1,44 @@
-# React + Vite
+# Pet Adoption - Frontend (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This folder contains the frontend of the Pet Adoption app. The Spring Boot backend now lives as a sibling directory at `../backend`.
 
-Currently, two official plugins are available:
+## Prerequisites
+- Node.js 18+
+- Backend running at `http://localhost:8080` (see backend README)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run locally
 
-## Expanding the ESLint configuration
+```bash
+# from this folder
+npm install
+npm run dev
+```
+The app will be available at `http://localhost:5173`.
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-"# cicdreview" 
+## Environment
+All API calls currently target `http://localhost:8080/api`. If you need to change this for deployment, update the URLs in:
+- `src/context/AuthContext.jsx`
+- `src/pages/*` that reference `http://localhost:8080`
+- `src/components/PetUploadForm.jsx`
+
+Alternatively, centralize the API base in a config and import it where needed.
+
+## Project structure (frontend)
+- `src/` React app source
+- `public/` static assets
+
+---
+
+# Backend
+The backend has been moved to a sibling directory:
+```
+../backend
+```
+Run it with Maven:
+```bash
+cd ../backend
+mvn spring-boot:run
+```
+
+Make sure MySQL is running and credentials are set in `../backend/src/main/resources/application.properties`. 
+"# pet_adoption_frontend" 
