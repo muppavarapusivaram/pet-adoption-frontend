@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Container, Typography, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Box } from '@mui/material';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE } from "../../api";
 
 const AdminApplications = () => {
   const [applications, setApplications] = useState([]);
@@ -8,7 +9,7 @@ const AdminApplications = () => {
 
   useEffect(() => {
     const fetchApplications = async () => {
-      const res = await fetch('http://localhost:8080/api/adoptions', {
+      const res = await fetch(`${API_BASE}/adoptions`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();

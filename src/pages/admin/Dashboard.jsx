@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE } from "../../api";
 import { 
   Container, 
   Typography, 
@@ -26,7 +27,7 @@ const Dashboard = () => {
 
   const fetchPets = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/pets');
+      const response = await fetch(`${API_BASE}/pets`);
       const data = await response.json();
       setPets(data);
     } catch (error) {
@@ -41,7 +42,7 @@ const Dashboard = () => {
   const handleDelete = async (petId) => {
     if (window.confirm('Are you sure you want to delete this pet?')) {
       try {
-        await fetch(`http://localhost:8080/api/pets/${petId}`, {
+        await fetch(`${API_BASE}/pets/${petId}`, {
           method: 'DELETE',
           headers: {
             'Authorization': `Bearer ${token}`

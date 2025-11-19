@@ -58,7 +58,7 @@ function SellerDashboard() {
 
   const fetchSellerInfo = async () => {
     try {
-      const res = await fetch('http://localhost:8080/api/auth/me', {
+      const res = await fetch(`${API_BASE}/auth/me`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -77,7 +77,7 @@ function SellerDashboard() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('http://localhost:8080/api/pets/mine', {
+      const res = await fetch(`${API_BASE}/pets/mine`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -105,7 +105,7 @@ function SellerDashboard() {
     setError('');
     setSuccess('');
     try {
-      const res = await fetch('http://localhost:8080/api/auth/profile', {
+      const res = await fetch(`${API_BASE}/auth/profile`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -153,7 +153,7 @@ function SellerDashboard() {
     setError('');
     setSuccess('');
     try {
-      const res = await fetch('http://localhost:8080/api/pets', {
+      const res = await fetch(`${API_BASE}/pets`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

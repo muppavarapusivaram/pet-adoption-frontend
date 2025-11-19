@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE } from "../api";
 import {
   Box,
   Container,
@@ -44,7 +45,7 @@ function BrowsePets() {
   const fetchPets = async () => {
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:8080/api/pets');
+      const res = await fetch(`${API_BASE}/pets`);
       if (!res.ok) throw new Error('Failed to fetch pets');
       const data = await res.json();
       setPets(data);

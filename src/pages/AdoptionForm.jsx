@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { API_BASE } from "../api";
 import {
   Container,
   Paper,
@@ -89,7 +90,7 @@ function AdoptionForm() {
 
   const handleConfirmAdoption = async () => {
     try {
-      const res = await fetch('http://localhost:8080/api/adoptions', {
+      const res = await fetch(`${API_BASE}/adoptions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE } from "../../api";
 import { 
   Container, 
   Typography, 
@@ -50,7 +51,7 @@ const PetForm = () => {
 
   const fetchPetDetails = async () => {
     try {
-      const res = await fetch(`http://localhost:8080/api/pets/${id}`);
+      const res = await fetch(`${API_BASE}/pets/${id}`);
       if (!res.ok) throw new Error('Failed to fetch pet');
       const pet = await res.json();
       setFormData({ ...pet, tags: pet.tags || [] });
@@ -96,7 +97,7 @@ const PetForm = () => {
     setError('');
     try {
       const method = id ? 'PUT' : 'POST';
-      const url = id ? `http://localhost:8080/api/pets/${id}` : 'http://localhost:8080/api/pets';
+      const url = id ? `${API_BASE}/pets/${id}` : `${API_BASE}/pets`;
       const res = await fetch(url, {
         method,
         headers: {

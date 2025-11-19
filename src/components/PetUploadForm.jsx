@@ -1,3 +1,4 @@
+import { API_BASE } from "../api";
 import React, { useState } from 'react';
 import {
     Box,
@@ -112,7 +113,7 @@ const PetUploadForm = () => {
             // Debug log: print formData and token before sending
             console.log('[PetUploadForm] Submitting:', formData);
             console.log('[PetUploadForm] Token:', token);
-            const response = await fetch('http://localhost:8080/api/pets', {
+            const response = await fetch(`${API_BASE}/pets`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
